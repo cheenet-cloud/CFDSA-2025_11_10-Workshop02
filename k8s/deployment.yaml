@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cadang-deploy
+  namespace: cadangns
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: workshop02
+  template:
+    metadata:
+      labels:
+        app: workshop02
+    spec:
+      containers:
+      - name: workshop02
+        image: chukmunnlee/cfdsa-fortune:v1
+        ports:
+        - containerPort: 3000
